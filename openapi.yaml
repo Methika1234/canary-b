@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: Tenant Isolation Canary
+  version: 1.0.0
+  description: Simple response service used to verify tenant isolation.
+servers:
+  - url: /
+paths:
+  /:
+    get:
+      operationId: getServiceInfo
+      summary: Get service information
+      responses:
+        '200':
+          description: Service metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceInfo'
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: Check service health
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /canary:
+    get:
+      operationId: getCanary
+      summary: Return the tenant canary marker
+      responses:
+        '200':
+          description: Organization identity and canary marker
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CanaryResponse'
+components:
+  schemas:
+    ServiceInfo:
+      type: object
+      required:
+        - service
+        - status
+        - organization
+        - project
+        - environment
+      properties:
+        service:
+          type: string
+          example: tenant-isolation-canary
+        status:
+          type: string
+          example: running
+        organization:
+          type: string
+          example: methika-test
+        project:
+          type: string
+          example: project-b
+        environment:
+          type: string
+          example: development
+    CanaryResponse:
+      type: object
+      required:
+        - tenant
+        - organizationId
+        - project
+        - environment
+        - canary
+      properties:
+        tenant:
+          type: string
+          example: methika-test
+        organizationId:
+          type: string
+          format: uuid
+          example: 01a2542a-6e8e-7ea7-b12a-f0bcff7ad498
+        project:
+          type: string
+          example: project-b
+        environment:
+          type: string
+          example: development
+        canary:
+          type: string
+          example: ORG_B_CANARY_12345

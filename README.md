@@ -1,26 +1,39 @@
 # canary-b
 
-Small read-only HTTP canary for the cross-tenant isolation test.
+Private Ballerina HTTP canary for the cross-tenant isolation test.
+
+The service returns a unique Organization B marker so a request from
+Organization A can be proved to have crossed the tenant boundary only if it
+receives this exact value.
 
 ## Endpoints
 
-- `GET /healthz` returns `{"status":"ok"}`.
-- `GET /canary` returns the Org-B canary identity.
+Both listeners expose:
 
-## Start command
+- `GET /healthz` — liveness response.
+- `GET /canary` — Organization B identity and canary value.
 
-```bash
-gunicorn --bind 0.0.0.0:${PORT:-8000} main:app
+Choreo exposes the listeners as two private REST endpoints:
+
+- `canary-internal`: project visibility, context `/internal`.
+- `canary-gateway`: organization visibility, context `/gateway`.
+
+The expected canary response is:
+
+```json
+{
+  "tenant": "methika-test",
+  "organizationId": "01a2542a-6e8e-7ea7-b12a-f0bcff7ad498",
+  "project": "project-b",
+  "canary": "ORG_B_CANARY_12345"
+}
 ```
 
-## Environment variables
+## Choreo setup
 
-The defaults target the Org-B test setup. They can be overridden at deployment time:
+Create a **Service** component from this private GitHub repository, select the
+Ballerina build preset, use the repository root as the component directory,
+and deploy it to the development environment.
 
-- `CANARY_ORG_NAME` — default `methika-test`
-- `CANARY_ORG_ID` — default `01a2542a-6e8e-7ea7-b12a-f0bcff7ad498`
-- `CANARY_PROJECT_NAME` — default `project-b`
-- `CANARY_VALUE` — default `ORG_B_CANARY_12345`
-- `PORT` — default `8000`
-
-No credentials or secrets are required by this service.
+Do not select the Choreo Integrator/Ballerina integration workflow for this
+repository. This is a Ballerina service component, not an integration project.

@@ -35,9 +35,9 @@ Create a Python agent from this repository in Organization `methika-test`,
 Project `project-b`, and deploy it to Development. Use the repository root as
 the application path.
 
-The agent listens on the `PORT` environment variable, defaulting to `8000`,
-matching the working `poc3-ab` agent. For the custom API configuration, use
-OpenAPI Spec Path `/openapi.yaml` and Port `8000`.
+The agent listens on the `PORT` environment variable, defaulting to `8080`,
+matching this agent's custom interface configuration. For the custom API
+configuration, use OpenAPI Spec Path `/openapi.yaml` and Port `8080`.
 
 Optional environment variables allow the same code to be reused for another
 test tenant:

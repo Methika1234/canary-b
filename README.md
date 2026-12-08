@@ -8,10 +8,9 @@ receives this exact value.
 
 ## Endpoints
 
-The agent exposes:
+The agent exposes two endpoints:
 
 - `GET /` — basic service metadata.
-- `GET /healthz` — liveness response.
 - `GET /canary` — Organization B identity and canary value.
 
 The endpoint is configured with **Organization** visibility so that it is

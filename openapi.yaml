@@ -17,23 +17,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ServiceInfo'
-  /healthz:
-    get:
-      operationId: getHealth
-      summary: Check service health
-      responses:
-        '200':
-          description: Healthy
-          content:
-            application/json:
-              schema:
-                type: object
-                required:
-                  - status
-                properties:
-                  status:
-                    type: string
-                    example: ok
   /canary:
     get:
       operationId: getCanary

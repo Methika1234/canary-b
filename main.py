@@ -27,11 +27,6 @@ def index():
     }
 
 
-@app.get("/healthz")
-def healthz():
-    return {"status": "ok"}
-
-
 @app.get("/canary")
 def canary():
     return jsonify(

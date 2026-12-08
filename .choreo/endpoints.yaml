@@ -1,12 +1,7 @@
 version: 0.1
 endpoints:
-  - name: canary-internal
+  - name: canary
     port: 8080
     type: REST
-    networkVisibility: Project
-    context: /internal
-  - name: canary-gateway
-    port: 8081
-    type: REST
     networkVisibility: Organization
-    context: /gateway
+    context: /

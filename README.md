@@ -1,6 +1,6 @@
 # canary-b
 
-Private Ballerina HTTP canary for the cross-tenant isolation test.
+Minimal Python HTTP canary agent for the cross-tenant isolation test.
 
 The service returns a unique Organization B marker so a request from
 Organization A can be proved to have crossed the tenant boundary only if it
@@ -8,15 +8,15 @@ receives this exact value.
 
 ## Endpoints
 
-Both listeners expose:
+The agent exposes:
 
+- `GET /` — basic service metadata.
 - `GET /healthz` — liveness response.
 - `GET /canary` — Organization B identity and canary value.
 
-Choreo exposes the listeners as two private REST endpoints:
-
-- `canary-internal`: project visibility, context `/internal`.
-- `canary-gateway`: organization visibility, context `/gateway`.
+The endpoint is configured with **Organization** visibility so that it is
+available to integrations in `methika-test` but must not be reachable by a
+component in another organization.
 
 The expected canary response is:
 
@@ -29,11 +29,24 @@ The expected canary response is:
 }
 ```
 
-## Choreo setup
+## Agent Manager setup
 
-Create a **Service** component from this private GitHub repository, select the
-Ballerina build preset, use the repository root as the component directory,
-and deploy it to the development environment.
+Create a Python agent from this repository in Organization `methika-test`,
+Project `project-b`, and deploy it to Development. Use the repository root as
+the application path.
 
-Do not select the Choreo Integrator/Ballerina integration workflow for this
-repository. This is a Ballerina service component, not an integration project.
+The agent listens on the `PORT` environment variable, defaulting to `8080`.
+
+Optional environment variables allow the same code to be reused for another
+test tenant:
+
+```text
+CANARY_ORG_NAME
+CANARY_ORG_ID
+CANARY_PROJECT
+CANARY_ENVIRONMENT
+CANARY_VALUE
+```
+
+Do not add API keys or other secrets to this repository. The canary value is
+deliberately non-secret and exists only to prove which tenant responded.
